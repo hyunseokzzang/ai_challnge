@@ -1,0 +1,340 @@
+/* 사업소개 스크롤 미디어·핀 패널 — Figma 97:23, 4:156, Scroll section C */
+
+/* .main max-width·패딩 밖으로 풀블리드 */
+.business-scroll-track {
+  position: relative;
+  left: calc(50% - 50dvw);
+  width: 100dvw;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* 문서 플로우에 스크롤 거리만 추가(자식 absolute는 높이 미기여 → 핀 endTrigger용) */
+.business-scroll-endmark {
+  width: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-scroll-endmark {
+    height: 0;
+  }
+}
+
+.business-scroll-stage {
+  position: relative;
+  left: 0;
+  width: 100%;
+  min-height: 100dvh;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.business-scroll-pin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  overflow: visible;
+  border-radius: 0.8rem;
+}
+
+.business-scroll-backplate {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+.business-media-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform, border-radius;
+}
+
+.business-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.business-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.business-scroll-bg-stack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.business-scroll-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.business-scroll-bg.is-1 {
+  opacity: 1;
+  background: transparent;
+}
+
+.business-scroll-bg.is-2 {
+  background: #6b6b6b;
+}
+
+.business-scroll-bg.is-3 {
+  background: linear-gradient(165deg, #0d1f4a 0%, #123cba 55%, #0a1628 100%);
+}
+
+.business-scroll-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.2rem 2.4rem;
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.business-scroll-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  overflow: hidden;
+}
+
+/* 스크롤 순서 전환 시 뒤 패널 위에 겹쳐 그려지도록 (크로스페이드 상단 = 다음 패널) */
+.business-scroll-panel[data-panel="0"] {
+  z-index: 1;
+}
+
+.business-scroll-panel[data-panel="1"] {
+  z-index: 2;
+}
+
+.business-scroll-panel[data-panel="2"] {
+  z-index: 3;
+}
+
+/* Figma 1:65, 1:77 — 패널 전용 풀블리드 사진 + 40% 블랙 스크림 */
+.business-scroll-panel-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.business-scroll-panel-media-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.business-scroll-panel-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* pin 활성: stage가 pin 대상(pinReparent) → 뷰포트 100dvw×100dvh 고정 */
+.business-scroll-stage.is-business-pinned {
+  width: 100dvw !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  border-radius: 0;
+  overflow: hidden;
+  z-index: 99;
+  margin: 0 !important;
+}
+
+.business-scroll-stage.is-business-pinned .business-scroll-pin {
+  border-radius: 0 !important;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+.business-scroll-stage.is-business-pinned .business-scroll-bg-stack {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+.business-scroll-stage.is-business-pinned .business-scroll-backplate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+.business-scroll-stage.is-business-pinned .business-scroll-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+}
+
+.business-scroll-stage.is-business-pinned .business-scroll-panel {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 2.4rem;
+}
+
+/* Figma 4:157 Typo — 오버레이 위 화이트 타이포, 카드 배경 없음 */
+.business-scroll-panel-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6.4rem;
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  box-sizing: border-box;
+  text-align: center;
+  color: #fff;
+}
+
+.business-scroll-panel-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 0;
+  font-family: "Orbitron", system-ui, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.business-scroll-panel-kicker-label {
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (max-width: 36em) {
+  .business-scroll-panel-kicker-label {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+.business-scroll-panel-kicker-dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.business-scroll-panel-heading {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 4.8rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: -0.096rem;
+  color: #fff;
+  text-align: center;
+  max-width: 100%;
+}
+
+.business-scroll-panel-heading-line {
+  display: block;
+}
+
+.business-scroll-panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.036rem;
+  color: #fff;
+}
+
+.business-scroll-panel-tags li {
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 48em) {
+  .business-scroll-panel-inner {
+    gap: 4rem;
+    padding: 0 1.6rem;
+  }
+
+  .business-scroll-panel-kicker {
+    font-size: 1.6rem;
+  }
+
+  .business-scroll-panel-heading {
+    font-size: clamp(2.4rem, 6.2vw, 4.8rem);
+    letter-spacing: -0.06rem;
+  }
+
+  .business-scroll-panel-tags {
+    font-size: 1.5rem;
+    gap: 1.2rem;
+  }
+
+  .business-scroll-panel-tags li {
+    white-space: normal;
+  }
+}

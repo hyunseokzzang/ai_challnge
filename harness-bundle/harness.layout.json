@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "description_ko": "퍼블 산출물 디렉터리 계약. 이 JSON과 roots(projects, shared)는 harness-bundle 디렉터리 기준 상대 경로다. 프로젝트 작업 원본은 projects/<client>/resources/ 아래 html·css·js·images( 및 partials·components 등 하위). 에이전트·스크립트는 이 파일을 기준으로 생성·검증한다.",
+  "roots": {
+    "projects": "projects",
+    "shared": "shared"
+  },
+  "shared_subdirs": ["tokens", "icons", "mixins"],
+  "project_template": {
+    "relative_path": "projects/{client_slug}",
+    "client_slug_pattern": "^[a-z0-9][a-z0-9-]*$",
+    "directories": [
+      "resources/html",
+      "resources/html/partials",
+      "resources/css",
+      "resources/css/components",
+      "resources/js",
+      "resources/js/modules",
+      "resources/images",
+      "dist",
+      "specs"
+    ]
+  },
+  "deliverables": {
+    "static_handoff": {
+      "description_ko": "정적 HTML/CSS/JS 클라이언트 반출",
+      "include_under_project": [
+        "dist/**",
+        "README.handoff.md"
+      ],
+      "quality_gates": [
+        "docs/WEB_STANDARDS.md",
+        "docs/ACCESSIBILITY_KWCAG22.md",
+        "docs/LIGHTHOUSE.md",
+        "docs/QUALITY_SCORE.md"
+      ]
+    },
+    "source_package": {
+      "description_ko": "소스·스펙 포함 패키지(납기용)",
+      "include_under_project": ["resources/**", "specs/**", "dist/**"]
+    }
+  },
+  "styleguide": {
+    "principles_document": "docs/STYLEGUIDE.md",
+    "implementation_doc": "docs/FRONTEND.md",
+    "figma_source_of_truth": true
+  },
+  "automation": {
+    "ensure_layout_script": "scripts/Ensure-HarnessLayout.ps1",
+    "verify_layout_script": "scripts/Verify-HarnessLayout.ps1"
+  }
+}

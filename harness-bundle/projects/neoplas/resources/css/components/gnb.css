@@ -1,0 +1,149 @@
+/* GNB — Figma node 94:16 (Header / Site · Scroll=Top) */
+
+:root {
+  --gnb-height: 12rem;
+  --gnb-pad-x: 4rem;
+  --gnb-logo-color: #123cba;
+  --gnb-nav-color: #111;
+  --gnb-contact-bg: #ededed;
+  --gnb-contact-text: #333;
+}
+
+.gnb {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--gnb-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--gnb-pad-x);
+  background: transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.is-scrolled .gnb {
+  background: #fff;
+  box-shadow: 0 0.1rem 0 rgba(0, 0, 0, 0.06);
+}
+
+.gnb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 192rem;
+  margin: 0 auto;
+  position: relative;
+  min-height: 0;
+}
+
+.gnb-logo {
+  margin: 0;
+  font-family: "Orbitron", ui-sans-serif, sans-serif;
+  font-weight: 600;
+  font-size: 2.8rem;
+  line-height: 1.4;
+  letter-spacing: -0.056rem;
+  color: var(--gnb-logo-color);
+  text-decoration: none;
+  flex-shrink: 0;
+  order: 1;
+}
+
+.gnb-logo:focus-visible {
+  outline: 0.2rem solid var(--gnb-logo-color);
+  outline-offset: 0.2rem;
+}
+
+.gnb-nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  order: 2;
+}
+
+.gnb-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 5.6rem;
+}
+
+.gnb-nav a {
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.5;
+  color: var(--gnb-nav-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gnb-nav a:hover {
+  text-decoration: underline;
+}
+
+.gnb-nav a:focus-visible {
+  outline: 0.2rem solid var(--gnb-logo-color);
+  outline-offset: 0.2rem;
+}
+
+.gnb-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  border-radius: 2rem;
+  background: var(--gnb-contact-bg);
+  font-family: "Inter", "Pretendard", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--gnb-contact-text);
+  text-decoration: none;
+  flex-shrink: 0;
+  order: 3;
+}
+
+.gnb-contact:focus-visible {
+  outline: 0.2rem solid var(--gnb-logo-color);
+  outline-offset: 0.2rem;
+}
+
+@media (max-width: 90em) {
+  .gnb-nav {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .gnb-inner {
+    flex-wrap: wrap;
+    row-gap: 1.2rem;
+  }
+
+  .gnb-nav ul {
+    gap: 2.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 48em) {
+  :root {
+    --gnb-pad-x: 1.6rem;
+  }
+
+  .gnb-nav ul {
+    gap: 1.6rem;
+  }
+
+  .gnb-nav a {
+    font-size: 1.6rem;
+  }
+}

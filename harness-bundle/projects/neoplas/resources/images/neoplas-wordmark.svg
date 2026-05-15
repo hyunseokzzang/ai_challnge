@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 214" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="neoplas-wm-title">
+  <title id="neoplas-wm-title">NEOPLAS</title>
+  <defs>
+    <clipPath id="neoplasWordmarkFillClip" clipPathUnits="userSpaceOnUse">
+      <rect class="js-wordmark-fill-rect" x="0" y="0" width="0" height="214" />
+    </clipPath>
+  </defs>
+  <text
+    x="32"
+    y="162"
+    font-family="Orbitron, system-ui, sans-serif"
+    font-weight="800"
+    font-size="125"
+    letter-spacing="-0.06em"
+    fill="#F1F1F1"
+  >
+    NEOPLAS
+  </text>
+  <text
+    x="32"
+    y="162"
+    font-family="Orbitron, system-ui, sans-serif"
+    font-weight="800"
+    font-size="125"
+    letter-spacing="-0.06em"
+    fill="#123CBA"
+    clip-path="url(#neoplasWordmarkFillClip)"
+  >
+    NEOPLAS
+  </text>
+</svg>

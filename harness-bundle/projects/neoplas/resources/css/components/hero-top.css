@@ -1,0 +1,192 @@
+/* Top area — Figma node 2:68 (히어로: 슬로건 · 콜라주 · 워드마크) */
+
+.hero-top {
+  position: relative;
+  min-height: 155.7rem;
+  padding-bottom: 8rem;
+  overflow: clip;
+  background: #fff;
+}
+
+.hero-top-inner {
+  position: relative;
+  max-width: 192rem;
+  margin: 0 auto;
+  min-height: 155.7rem;
+  padding: 0 4rem;
+}
+
+.hero-slogan {
+  position: relative;
+  z-index: 2;
+  max-width: 71.7rem;
+  padding-top: 24rem;
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(4rem, 5vw + 2rem, 8.8rem);
+  line-height: 1.25;
+  letter-spacing: -0.264rem;
+}
+
+.hero-slogan-line {
+  display: block;
+  margin: 0;
+}
+
+.hero-slogan-line.is-accent {
+  color: #123cba;
+}
+
+.hero-slogan-line.is-muted {
+  color: #111;
+}
+
+.hero-collage {
+  position: absolute;
+  top: 21.6rem;
+  right: 4rem;
+  width: min(96.9rem, 46vw);
+  height: 134.1rem;
+  max-height: calc(100% - 24rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-photo {
+  position: absolute;
+  border-radius: 0.8rem;
+  background: #d8d8d8 center / cover no-repeat;
+  overflow: hidden;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo.is-01 {
+  width: 27.8rem;
+  height: 27.8rem;
+  right: 26.1rem;
+  top: 88.3rem;
+}
+
+.hero-photo.is-02 {
+  width: 27.3rem;
+  height: 37.1rem;
+  right: 7.8rem;
+  top: 58.5rem;
+}
+
+.hero-photo.is-03 {
+  width: 52.8rem;
+  height: 29.6rem;
+  right: 0;
+  top: 0;
+}
+
+.hero-photo.is-04 {
+  width: 40rem;
+  height: 26rem;
+  left: 0;
+  top: 44.1rem;
+  box-shadow: 1.6rem 1.6rem 3.2rem rgba(0, 0, 0, 0.12);
+}
+
+.hero-wordmark-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 25rem;
+  transform: translate(-50%, 0);
+  width: min(160.053rem, 92vw);
+  aspect-ratio: 1601 / 214;
+  z-index: 1;
+  line-height: 0;
+}
+
+.hero-wordmark-object {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.hero-wordmark-wrap[data-wordmark-error="1"] .hero-wordmark-object {
+  display: none;
+}
+
+.hero-wordmark-wrap[data-wordmark-error="1"]::after {
+  content: "NEOPLAS";
+  display: block;
+  font-family: "Orbitron", ui-sans-serif, sans-serif;
+  font-weight: 800;
+  font-size: clamp(6rem, 10vw, 16rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: #f1f1f1;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+@media (max-width: 90em) {
+  .hero-collage {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    min-height: 48rem;
+    margin-top: 4rem;
+    pointer-events: auto;
+  }
+
+  .hero-photo {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    margin: 0.8rem;
+  }
+
+  .hero-photo.is-01,
+  .hero-photo.is-02,
+  .hero-photo.is-03,
+  .hero-photo.is-04 {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: min(45%, 40rem);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0.8rem 0.8rem 1.6rem rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-wordmark-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 6rem auto 0;
+    width: min(160.053rem, 100%);
+    aspect-ratio: 1601 / 214;
+  }
+}
+
+@media (max-width: 48em) {
+  .hero-top-inner {
+    padding: 0 1.6rem;
+  }
+
+  .hero-slogan {
+    padding-top: 16rem;
+    letter-spacing: -0.12rem;
+  }
+
+  .hero-top {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,194 @@
+/* 기술소개 — Figma 2:67, 좌측 타이포 sticky top 160px */
+
+.section-technology {
+  padding: 20rem 0;
+  background: #fff;
+  scroll-margin-top: 12rem;
+}
+
+.section-technology-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4.8rem 8rem;
+  max-width: 160rem;
+  margin: 0 auto;
+  padding: 0 4rem;
+  box-sizing: border-box;
+}
+
+.section-technology-sticky {
+  flex: 0 1 72rem;
+  max-width: 72rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.6rem;
+  position: sticky;
+  top: 16rem;
+  align-self: flex-start;
+  z-index: 2;
+  background: #fff;
+}
+
+.section-technology-eyebrow {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #123cba;
+}
+
+.section-technology-heading {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 6.4rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.128rem;
+  color: #111;
+}
+
+.section-technology-heading-line {
+  display: block;
+}
+
+.section-technology-heading .is-accent {
+  color: #123cba;
+}
+
+.section-technology-feed {
+  flex: 1 1 56rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12rem;
+  max-width: 88rem;
+}
+
+.technology-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  max-width: 56rem;
+}
+
+.technology-card:nth-child(odd) {
+  align-self: flex-start;
+}
+
+.technology-card:nth-child(even) {
+  align-self: flex-end;
+}
+
+.technology-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 380;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.technology-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.technology-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.technology-card-num {
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #123cba;
+  flex-shrink: 0;
+}
+
+.technology-card-line {
+  display: flex;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 0.4rem;
+  align-items: center;
+}
+
+.technology-card-line img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 0.4rem;
+  object-fit: contain;
+}
+
+.technology-card-title {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #111;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.technology-card-body {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.018rem;
+  color: #555;
+}
+
+@media (max-width: 96em) {
+  .technology-card:nth-child(even) {
+    margin-inline-start: 0;
+    align-self: stretch;
+    max-width: 56rem;
+  }
+}
+
+@media (max-width: 62em) {
+  .section-technology {
+    padding: 10rem 0;
+  }
+
+  .section-technology-inner {
+    flex-direction: column;
+    gap: 6rem;
+    padding: 0 2.4rem;
+  }
+
+  .section-technology-sticky {
+    position: static;
+    flex: none;
+    max-width: none;
+  }
+
+  .section-technology-heading {
+    font-size: clamp(3.2rem, 8vw, 6.4rem);
+  }
+
+  .section-technology-feed {
+    max-width: none;
+    gap: 8rem;
+  }
+
+  .technology-card,
+  .technology-card:nth-child(odd),
+  .technology-card:nth-child(even) {
+    align-self: stretch;
+    max-width: none;
+  }
+}

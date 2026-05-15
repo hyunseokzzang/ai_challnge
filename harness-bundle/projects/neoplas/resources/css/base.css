@@ -1,0 +1,88 @@
+/* NEOPLAS — base (10px root, rem scale per STYLEGUIDE) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: #111;
+  background: #fff;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1.6rem;
+  top: 1.6rem;
+  z-index: 200;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  padding: 1rem 1.4rem;
+  background: #123cba;
+  color: #fff;
+  font-size: 1.6rem;
+  text-decoration: none;
+  border-radius: 0.4rem;
+}
+
+.main {
+  padding: 0 4rem 8rem;
+  max-width: 160rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.heading-display {
+  margin: 0 0 1.6rem;
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.096rem;
+}
+
+.body-text {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+.body-text code,
+.body-code {
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  font-size: 0.95em;
+  padding: 0.1em 0.35em;
+  background: #f4f4f4;
+  border-radius: 0.3rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}

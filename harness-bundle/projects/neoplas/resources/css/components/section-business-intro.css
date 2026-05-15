@@ -1,0 +1,106 @@
+/* 사업소개 Typo — Figma node 2:80 */
+
+.section-business-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 8rem 0 10rem;
+  background: #fff;
+}
+
+.section-business-intro-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3.2rem 4.8rem;
+  max-width: 160rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-business-intro-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3.6rem;
+  max-width: 72rem;
+  flex: 0 1 72rem;
+  min-width: 0;
+}
+
+.business-intro-eyebrow {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1.5;
+  color: #123cba;
+}
+
+.business-intro-heading {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 6.4rem;
+  line-height: 1.4;
+  letter-spacing: -0.128rem;
+  color: #111;
+}
+
+.business-intro-heading-line {
+  display: block;
+  margin: 0;
+}
+
+.section-business-intro-body-col {
+  flex: 1 1 32rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.6rem 0;
+}
+
+.business-intro-body {
+  margin: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.7;
+  letter-spacing: -0.044rem;
+  color: #555;
+}
+
+@media (max-width: 90em) {
+  .section-business-intro-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-business-intro-title-col {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+
+  .section-business-intro-body-col {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+
+  .business-intro-heading {
+    font-size: clamp(3.6rem, 4vw + 2rem, 6.4rem);
+  }
+}
+
+@media (max-width: 48em) {
+  .section-business-intro {
+    padding: 4.8rem 0 6.4rem;
+  }
+
+  .business-intro-eyebrow {
+    font-size: 2rem;
+  }
+
+  .business-intro-body {
+    font-size: 1.8rem;
+    letter-spacing: -0.02rem;
+  }
+}
